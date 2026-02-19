@@ -1,0 +1,153 @@
+	[4mGPU0	GPU1	GPU2	GPU3	GPU4	GPU5	GPU6	GPU7	NIC0	NIC1	NIC2	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NV1	NV1	NV2	NV2	SYS	SYS	SYS	PIX	NODE	NODE	0-23	0		N/A
+GPU1	NV1	 X 	NV2	NV1	SYS	NV2	SYS	SYS	PIX	NODE	NODE	0-23	0		N/A
+GPU2	NV1	NV2	 X 	NV2	SYS	SYS	NV1	SYS	NODE	NODE	NODE	0-23	0		N/A
+GPU3	NV2	NV1	NV2	 X 	SYS	SYS	SYS	NV1	NODE	NODE	NODE	0-23	0		N/A
+GPU4	NV2	SYS	SYS	SYS	 X 	NV1	NV1	NV2	SYS	SYS	SYS	24-47	1		N/A
+GPU5	SYS	NV2	SYS	SYS	NV1	 X 	NV2	NV1	SYS	SYS	SYS	24-47	1		N/A
+GPU6	SYS	SYS	NV1	SYS	NV1	NV2	 X 	NV2	SYS	SYS	SYS	24-47	1		N/A
+GPU7	SYS	SYS	SYS	NV1	NV2	NV1	NV2	 X 	SYS	SYS	SYS	24-47	1		N/A
+NIC0	PIX	PIX	NODE	NODE	SYS	SYS	SYS	SYS	 X 	NODE	NODE				
+NIC1	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	NODE	 X 	PIX				
+NIC2	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	NODE	PIX	 X 				
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+
+NIC Legend:
+
+  NIC0: mlx5_0
+  NIC1: mlx5_1
+  NIC2: mlx5_2
+
+Rank 2 [before all-reduce]: tensor([2., 3., 4., 5.], device='cuda:2')
+Rank 3 [before all-reduce]: tensor([3., 4., 5., 6.], device='cuda:3')
+Rank 1 [before all-reduce]: tensor([1., 2., 3., 4.], device='cuda:1')
+Rank 5 [before all-reduce]: tensor([5., 6., 7., 8.], device='cuda:5')
+Rank 0 [before all-reduce]: tensor([0., 1., 2., 3.], device='cuda:0')
+Rank 7 [before all-reduce]: tensor([ 7.,  8.,  9., 10.], device='cuda:7')
+Rank 4 [before all-reduce]: tensor([4., 5., 6., 7.], device='cuda:4')
+Rank 6 [before all-reduce]: tensor([6., 7., 8., 9.], device='cuda:6')
+Rank 5 [after all-reduce]: tensor([28., 36., 44., 52.], device='cuda:5')
+Rank 2 [after all-reduce]: tensor([28., 36., 44., 52.], device='cuda:2')
+Rank 7 [after all-reduce]: tensor([28., 36., 44., 52.], device='cuda:7')
+Rank 4 [after all-reduce]: tensor([28., 36., 44., 52.], device='cuda:4')
+Rank 6 [after all-reduce]: tensor([28., 36., 44., 52.], device='cuda:6')
+Rank 0 [after all-reduce]: tensor([28., 36., 44., 52.], device='cuda:0')
+Rank 3 [after all-reduce]: tensor([28., 36., 44., 52.], device='cuda:3')
+Rank 1 [after all-reduce]: tensor([28., 36., 44., 52.], device='cuda:1')
+Rank 4 [before reduce-scatter]: input = tensor([ 4.,  5.,  6.,  7.,  8.,  9., 10., 11.], device='cuda:4'), output = tensor([0.], device='cuda:4')
+Rank 6 [before reduce-scatter]: input = tensor([ 6.,  7.,  8.,  9., 10., 11., 12., 13.], device='cuda:6'), output = tensor([0.], device='cuda:6')
+Rank 3 [before reduce-scatter]: input = tensor([ 3.,  4.,  5.,  6.,  7.,  8.,  9., 10.], device='cuda:3'), output = tensor([0.], device='cuda:3')
+Rank 7 [before reduce-scatter]: input = tensor([ 7.,  8.,  9., 10., 11., 12., 13., 14.], device='cuda:7'), output = tensor([0.], device='cuda:7')
+Rank 5 [before reduce-scatter]: input = tensor([ 5.,  6.,  7.,  8.,  9., 10., 11., 12.], device='cuda:5'), output = tensor([0.], device='cuda:5')
+Rank 2 [before reduce-scatter]: input = tensor([2., 3., 4., 5., 6., 7., 8., 9.], device='cuda:2'), output = tensor([0.], device='cuda:2')
+Rank 0 [before reduce-scatter]: input = tensor([0., 1., 2., 3., 4., 5., 6., 7.], device='cuda:0'), output = tensor([0.], device='cuda:0')
+Rank 1 [before reduce-scatter]: input = tensor([1., 2., 3., 4., 5., 6., 7., 8.], device='cuda:1'), output = tensor([0.], device='cuda:1')
+Rank 0 [after reduce-scatter]: input = tensor([0., 1., 2., 3., 4., 5., 6., 7.], device='cuda:0'), output = tensor([28.], device='cuda:0')
+Rank 4 [after reduce-scatter]: input = tensor([ 4.,  5.,  6.,  7.,  8.,  9., 10., 11.], device='cuda:4'), output = tensor([60.], device='cuda:4')
+Rank 6 [after reduce-scatter]: input = tensor([ 6.,  7.,  8.,  9., 10., 11., 12., 13.], device='cuda:6'), output = tensor([76.], device='cuda:6')
+Rank 7 [after reduce-scatter]: input = tensor([ 7.,  8.,  9., 10., 11., 12., 13., 14.], device='cuda:7'), output = tensor([84.], device='cuda:7')
+Rank 3 [after reduce-scatter]: input = tensor([ 3.,  4.,  5.,  6.,  7.,  8.,  9., 10.], device='cuda:3'), output = tensor([52.], device='cuda:3')
+Rank 2 [after reduce-scatter]: input = tensor([2., 3., 4., 5., 6., 7., 8., 9.], device='cuda:2'), output = tensor([44.], device='cuda:2')
+Rank 5 [after reduce-scatter]: input = tensor([ 5.,  6.,  7.,  8.,  9., 10., 11., 12.], device='cuda:5'), output = tensor([68.], device='cuda:5')
+Rank 1 [after reduce-scatter]: input = tensor([1., 2., 3., 4., 5., 6., 7., 8.], device='cuda:1'), output = tensor([36.], device='cuda:1')
+Rank 4 [before all-gather]: input = tensor([60.], device='cuda:4'), output = tensor([ 0., 36., 44., 52.,  0.,  0.,  0.,  0.], device='cuda:4')
+Rank 6 [before all-gather]: input = tensor([76.], device='cuda:6'), output = tensor([ 0., 36., 44., 52.,  0.,  0.,  0.,  0.], device='cuda:6')
+Rank 5 [before all-gather]: input = tensor([68.], device='cuda:5'), output = tensor([ 0., 36., 44., 52.,  0.,  0.,  0.,  0.], device='cuda:5')
+Rank 1 [before all-gather]: input = tensor([36.], device='cuda:1'), output = tensor([ 0., 36., 44., 52.,  0.,  0.,  0.,  0.], device='cuda:1')
+Rank 0 [before all-gather]: input = tensor([28.], device='cuda:0'), output = tensor([ 0., 36., 44., 52.,  0.,  0.,  0.,  0.], device='cuda:0')
+Rank 7 [before all-gather]: input = tensor([84.], device='cuda:7'), output = tensor([ 0., 36., 44., 52.,  0.,  0.,  0.,  0.], device='cuda:7')
+Rank 3 [before all-gather]: input = tensor([52.], device='cuda:3'), output = tensor([ 0., 36., 44., 52.,  0.,  0.,  0.,  0.], device='cuda:3')
+Rank 2 [before all-gather]: input = tensor([44.], device='cuda:2'), output = tensor([ 0., 36., 44., 52.,  0.,  0.,  0.,  0.], device='cuda:2')
+Rank 4 [after all-gather]: input = tensor([60.], device='cuda:4'), output = tensor([28., 36., 44., 52., 60., 68., 76., 84.], device='cuda:4')
+Rank 7 [after all-gather]: input = tensor([84.], device='cuda:7'), output = tensor([28., 36., 44., 52., 60., 68., 76., 84.], device='cuda:7')
+Rank 6 [after all-gather]: input = tensor([76.], device='cuda:6'), output = tensor([28., 36., 44., 52., 60., 68., 76., 84.], device='cuda:6')
+Rank 5 [after all-gather]: input = tensor([68.], device='cuda:5'), output = tensor([28., 36., 44., 52., 60., 68., 76., 84.], device='cuda:5')
+Rank 0 [after all-gather]: input = tensor([28.], device='cuda:0'), output = tensor([28., 36., 44., 52., 60., 68., 76., 84.], device='cuda:0')
+Rank 1 [after all-gather]: input = tensor([36.], device='cuda:1'), output = tensor([28., 36., 44., 52., 60., 68., 76., 84.], device='cuda:1')
+Rank 3 [after all-gather]: input = tensor([52.], device='cuda:3'), output = tensor([28., 36., 44., 52., 60., 68., 76., 84.], device='cuda:3')
+Rank 2 [after all-gather]: input = tensor([44.], device='cuda:2'), output = tensor([28., 36., 44., 52., 60., 68., 76., 84.], device='cuda:2')
+[all_reduce] Rank 5: all_reduce(world_size=8, num_elements=104857600) took 6.23ms
+[all_reduce] Rank 3: all_reduce(world_size=8, num_elements=104857600) took 6.22ms
+[all_reduce] Rank 6: all_reduce(world_size=8, num_elements=104857600) took 6.23ms
+[all_reduce] Rank 4: all_reduce(world_size=8, num_elements=104857600) took 6.23ms
+[all_reduce] Rank 0: all_reduce(world_size=8, num_elements=104857600) took 6.22ms
+[all_reduce] Rank 7: all_reduce(world_size=8, num_elements=104857600) took 6.22ms
+[all_reduce] Rank 2: all_reduce(world_size=8, num_elements=104857600) took 6.20ms
+[all_reduce] Rank 1: all_reduce(world_size=8, num_elements=104857600) took 6.28ms
+[all_reduce] Rank 5: all_reduce measured bandwidth = 110 GB/s
+[all_reduce] Rank 3: all_reduce measured bandwidth = 110 GB/s
+[all_reduce] Rank 0: all_reduce measured bandwidth = 110 GB/s
+[all_reduce] Rank 6: all_reduce measured bandwidth = 110 GB/s
+[all_reduce] Rank 1: all_reduce measured bandwidth = 109 GB/s
+[all_reduce] Rank 4: all_reduce measured bandwidth = 110 GB/s
+[all_reduce] Rank 2: all_reduce measured bandwidth = 110 GB/s
+[all_reduce] Rank 7: all_reduce measured bandwidth = 110 GB/s
+[reduce_scatter] Rank 1: reduce_scatter(world_size=8, num_elements=104857600) took 24.72ms
+[reduce_scatter] Rank 0: reduce_scatter(world_size=8, num_elements=104857600) took 24.72ms
+[reduce_scatter] Rank 5: reduce_scatter(world_size=8, num_elements=104857600) took 24.72ms
+[reduce_scatter] Rank 7: reduce_scatter(world_size=8, num_elements=104857600) took 24.72ms
+[reduce_scatter] Rank 3: reduce_scatter(world_size=8, num_elements=104857600) took 24.72ms
+[reduce_scatter] Rank 6: reduce_scatter(world_size=8, num_elements=104857600) took 24.71ms
+[reduce_scatter] Rank 2: reduce_scatter(world_size=8, num_elements=104857600) took 24.69ms
+[reduce_scatter] Rank 4: reduce_scatter(world_size=8, num_elements=104857600) took 24.64ms
+[reduce_scatter] Rank 1: reduce_scatter measured bandwidth = 111 GB/s
+[reduce_scatter] Rank 0: reduce_scatter measured bandwidth = 111 GB/s
+[reduce_scatter] Rank 3: reduce_scatter measured bandwidth = 111 GB/s
+[reduce_scatter] Rank 7: reduce_scatter measured bandwidth = 111 GB/s
+[reduce_scatter] Rank 5: reduce_scatter measured bandwidth = 111 GB/s
+[reduce_scatter] Rank 6: reduce_scatter measured bandwidth = 111 GB/s
+[reduce_scatter] Rank 2: reduce_scatter measured bandwidth = 111 GB/s
+[reduce_scatter] Rank 4: reduce_scatter measured bandwidth = 111 GB/s
+[data_parallelism] Rank 3: step = 0, loss = 0.013509245589375496, params = ['1024x1024[-0.0299...]', '1024x1024[-0.0279...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]']
+[data_parallelism] Rank 4: step = 0, loss = 0.013498673215508461, params = ['1024x1024[-0.0299...]', '1024x1024[-0.0279...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]']
+[data_parallelism] Rank 6: step = 0, loss = 0.014483945444226265, params = ['1024x1024[-0.0299...]', '1024x1024[-0.0279...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]']
+[data_parallelism] Rank 5: step = 0, loss = 0.013011828996241093, params = ['1024x1024[-0.0299...]', '1024x1024[-0.0279...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]']
+[data_parallelism] Rank 1: step = 0, loss = 0.012706710025668144, params = ['1024x1024[-0.0299...]', '1024x1024[-0.0279...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]']
+[data_parallelism] Rank 7: step = 0, loss = 0.013162443414330482, params = ['1024x1024[-0.0299...]', '1024x1024[-0.0279...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]']
+[data_parallelism] Rank 0: step = 0, loss = 0.014106152579188347, params = ['1024x1024[-0.0299...]', '1024x1024[-0.0279...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]']
+[data_parallelism] Rank 2: step = 0, loss = 0.012953609228134155, params = ['1024x1024[-0.0299...]', '1024x1024[-0.0279...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]']
+[tensor_parallelism] Rank 7: forward pass produced activations 128x1024[13.8622...]
+[tensor_parallelism] Rank 2: forward pass produced activations 128x1024[13.8622...]
+[tensor_parallelism] Rank 0: forward pass produced activations 128x1024[13.8622...]
+[tensor_parallelism] Rank 5: forward pass produced activations 128x1024[13.8622...]
+[tensor_parallelism] Rank 1: forward pass produced activations 128x1024[13.8622...]
+[tensor_parallelism] Rank 4: forward pass produced activations 128x1024[13.8622...]
+[tensor_parallelism] Rank 3: forward pass produced activations 128x1024[13.8622...]
+[tensor_parallelism] Rank 6: forward pass produced activations 128x1024[13.8622...]
+[pipeline_parallelism] Rank 0: sending 32x1024[1.2072...] to rank 1
+[pipeline_parallelism] Rank 0: sending 32x1024[1.1777...] to rank 1
+[pipeline_parallelism] Rank 0: sending 32x1024[-0.0239...] to rank 1
+[pipeline_parallelism] Rank 0: sending 32x1024[0.4611...] to rank 1
+[pipeline_parallelism] Rank 1: sending 32x1024[-0.0099...] to rank 2
+[pipeline_parallelism] Rank 1: sending 32x1024[-0.0395...] to rank 2
+[pipeline_parallelism] Rank 1: sending 32x1024[-0.0232...] to rank 2
+[pipeline_parallelism] Rank 1: sending 32x1024[0.2217...] to rank 2
+[pipeline_parallelism] Rank 2: sending 32x1024[-0.0116...] to rank 3
+[pipeline_parallelism] Rank 2: sending 32x1024[-0.0057...] to rank 3
+[pipeline_parallelism] Rank 2: sending 32x1024[0.0229...] to rank 3
+[pipeline_parallelism] Rank 2: sending 32x1024[0.0635...] to rank 3
+[pipeline_parallelism] Rank 3: sending 32x1024[-0.0007...] to rank 4
+[pipeline_parallelism] Rank 3: sending 32x1024[-0.0014...] to rank 4
+[pipeline_parallelism] Rank 3: sending 32x1024[0.0064...] to rank 4
+[pipeline_parallelism] Rank 3: sending 32x1024[-0.0009...] to rank 4
+[pipeline_parallelism] Rank 4: sending 32x1024[0.0019...] to rank 5
+[pipeline_parallelism] Rank 4: sending 32x1024[0.0025...] to rank 5
+[pipeline_parallelism] Rank 4: sending 32x1024[0.0007...] to rank 5
+[pipeline_parallelism] Rank 4: sending 32x1024[-0.0036...] to rank 5
+[pipeline_parallelism] Rank 5: sending 32x1024[-0.0006...] to rank 6
+[pipeline_parallelism] Rank 5: sending 32x1024[0.0001...] to rank 6
+[pipeline_parallelism] Rank 5: sending 32x1024[-0.0003...] to rank 6
+[pipeline_parallelism] Rank 5: sending 32x1024[-0.0001...] to rank 6
+[pipeline_parallelism] Rank 6: sending 32x1024[0.0001...] to rank 7
+[pipeline_parallelism] Rank 6: sending 32x1024[-0.0001...] to rank 7
+[pipeline_parallelism] Rank 6: sending 32x1024[-0.0...] to rank 7
+[pipeline_parallelism] Rank 6: sending 32x1024[-0.0...] to rank 7

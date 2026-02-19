@@ -1,0 +1,215 @@
+	[4mGPU0	GPU1	GPU2	GPU3	GPU4	GPU5	GPU6	GPU7	NIC0	NIC1	NIC2	CPU Affinity	NUMA Affinity	GPU NUMA ID[0m
+GPU0	 X 	NV1	NV1	NV2	NV2	SYS	SYS	SYS	PIX	NODE	NODE	0-23	0		N/A
+GPU1	NV1	 X 	NV2	NV1	SYS	NV2	SYS	SYS	PIX	NODE	NODE	0-23	0		N/A
+GPU2	NV1	NV2	 X 	NV2	SYS	SYS	NV1	SYS	NODE	NODE	NODE	0-23	0		N/A
+GPU3	NV2	NV1	NV2	 X 	SYS	SYS	SYS	NV1	NODE	NODE	NODE	0-23	0		N/A
+GPU4	NV2	SYS	SYS	SYS	 X 	NV1	NV1	NV2	SYS	SYS	SYS	24-47	1		N/A
+GPU5	SYS	NV2	SYS	SYS	NV1	 X 	NV2	NV1	SYS	SYS	SYS	24-47	1		N/A
+GPU6	SYS	SYS	NV1	SYS	NV1	NV2	 X 	NV2	SYS	SYS	SYS	24-47	1		N/A
+GPU7	SYS	SYS	SYS	NV1	NV2	NV1	NV2	 X 	SYS	SYS	SYS	24-47	1		N/A
+NIC0	PIX	PIX	NODE	NODE	SYS	SYS	SYS	SYS	 X 	NODE	NODE				
+NIC1	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	NODE	 X 	PIX				
+NIC2	NODE	NODE	NODE	NODE	SYS	SYS	SYS	SYS	NODE	PIX	 X 				
+
+Legend:
+
+  X    = Self
+  SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+  NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+  PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+  PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+  PIX  = Connection traversing at most a single PCIe bridge
+  NV#  = Connection traversing a bonded set of # NVLinks
+
+NIC Legend:
+
+  NIC0: mlx5_0
+  NIC1: mlx5_1
+  NIC2: mlx5_2
+
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[rank4]:[W219 05:31:43.198893386 ProcessGroupNCCL.cpp:5023] [PG ID 0 PG GUID 0 Rank 4]  using GPU 4 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can specify device_id in init_process_group() to force use of a particular device.
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[rank3]:[W219 05:31:43.370695225 ProcessGroupNCCL.cpp:5023] [PG ID 0 PG GUID 0 Rank 3]  using GPU 3 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can specify device_id in init_process_group() to force use of a particular device.
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[rank5]:[W219 05:31:43.488784477 ProcessGroupNCCL.cpp:5023] [PG ID 0 PG GUID 0 Rank 5]  using GPU 5 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can specify device_id in init_process_group() to force use of a particular device.
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[rank6]:[W219 05:31:43.537622651 ProcessGroupNCCL.cpp:5023] [PG ID 0 PG GUID 0 Rank 6]  using GPU 6 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can specify device_id in init_process_group() to force use of a particular device.
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[rank1]:[W219 05:31:43.606822965 ProcessGroupNCCL.cpp:5023] [PG ID 0 PG GUID 0 Rank 1]  using GPU 1 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can specify device_id in init_process_group() to force use of a particular device.
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[rank7]:[W219 05:31:43.768369385 ProcessGroupNCCL.cpp:5023] [PG ID 0 PG GUID 0 Rank 7]  using GPU 7 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can specify device_id in init_process_group() to force use of a particular device.
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[rank2]:[W219 05:31:44.116297334 ProcessGroupNCCL.cpp:5023] [PG ID 0 PG GUID 0 Rank 2]  using GPU 2 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can specify device_id in init_process_group() to force use of a particular device.
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[rank0]:[W219 05:31:44.120504768 ProcessGroupNCCL.cpp:5023] [PG ID 0 PG GUID 0 Rank 0]  using GPU 0 as device used by this process is currently unknown. This can potentially cause a hang if this rank to GPU mapping is incorrect. You can specify device_id in init_process_group() to force use of a particular device.
+Rank 0 [before all-reduce]: tensor([0., 1., 2., 3.], device='cuda:0')
+Rank 5 [before all-reduce]: tensor([5., 6., 7., 8.], device='cuda:5')
+Rank 4 [before all-reduce]: tensor([4., 5., 6., 7.], device='cuda:4')
+Rank 3 [before all-reduce]: tensor([3., 4., 5., 6.], device='cuda:3')
+Rank 1 [before all-reduce]: tensor([1., 2., 3., 4.], device='cuda:1')
+Rank 7 [before all-reduce]: tensor([ 7.,  8.,  9., 10.], device='cuda:7')
+Rank 6 [before all-reduce]: tensor([6., 7., 8., 9.], device='cuda:6')
+Rank 2 [before all-reduce]: tensor([2., 3., 4., 5.], device='cuda:2')
+Rank 3 [after all-reduce]: tensor([28., 36., 44., 52.], device='cuda:3')
+Rank 4 [after all-reduce]: tensor([28., 36., 44., 52.], device='cuda:4')
+Rank 7 [after all-reduce]: tensor([28., 36., 44., 52.], device='cuda:7')
+Rank 5 [after all-reduce]: tensor([28., 36., 44., 52.], device='cuda:5')
+Rank 1 [after all-reduce]: tensor([28., 36., 44., 52.], device='cuda:1')
+Rank 2 [after all-reduce]: tensor([28., 36., 44., 52.], device='cuda:2')
+Rank 6 [after all-reduce]: tensor([28., 36., 44., 52.], device='cuda:6')
+Rank 0 [after all-reduce]: tensor([28., 36., 44., 52.], device='cuda:0')
+Rank 3 [before reduce-scatter]: input = tensor([ 3.,  4.,  5.,  6.,  7.,  8.,  9., 10.], device='cuda:3'), output = tensor([0.], device='cuda:3')
+Rank 7 [before reduce-scatter]: input = tensor([ 7.,  8.,  9., 10., 11., 12., 13., 14.], device='cuda:7'), output = tensor([0.], device='cuda:7')
+Rank 1 [before reduce-scatter]: input = tensor([1., 2., 3., 4., 5., 6., 7., 8.], device='cuda:1'), output = tensor([0.], device='cuda:1')
+Rank 2 [before reduce-scatter]: input = tensor([2., 3., 4., 5., 6., 7., 8., 9.], device='cuda:2'), output = tensor([0.], device='cuda:2')
+Rank 5 [before reduce-scatter]: input = tensor([ 5.,  6.,  7.,  8.,  9., 10., 11., 12.], device='cuda:5'), output = tensor([0.], device='cuda:5')
+Rank 4 [before reduce-scatter]: input = tensor([ 4.,  5.,  6.,  7.,  8.,  9., 10., 11.], device='cuda:4'), output = tensor([0.], device='cuda:4')
+Rank 6 [before reduce-scatter]: input = tensor([ 6.,  7.,  8.,  9., 10., 11., 12., 13.], device='cuda:6'), output = tensor([0.], device='cuda:6')
+Rank 0 [before reduce-scatter]: input = tensor([0., 1., 2., 3., 4., 5., 6., 7.], device='cuda:0'), output = tensor([0.], device='cuda:0')
+Rank 1 [after reduce-scatter]: input = tensor([1., 2., 3., 4., 5., 6., 7., 8.], device='cuda:1'), output = tensor([36.], device='cuda:1')
+Rank 3 [after reduce-scatter]: input = tensor([ 3.,  4.,  5.,  6.,  7.,  8.,  9., 10.], device='cuda:3'), output = tensor([52.], device='cuda:3')
+Rank 6 [after reduce-scatter]: input = tensor([ 6.,  7.,  8.,  9., 10., 11., 12., 13.], device='cuda:6'), output = tensor([76.], device='cuda:6')
+Rank 5 [after reduce-scatter]: input = tensor([ 5.,  6.,  7.,  8.,  9., 10., 11., 12.], device='cuda:5'), output = tensor([68.], device='cuda:5')
+Rank 4 [after reduce-scatter]: input = tensor([ 4.,  5.,  6.,  7.,  8.,  9., 10., 11.], device='cuda:4'), output = tensor([60.], device='cuda:4')
+Rank 7 [after reduce-scatter]: input = tensor([ 7.,  8.,  9., 10., 11., 12., 13., 14.], device='cuda:7'), output = tensor([84.], device='cuda:7')
+Rank 0 [after reduce-scatter]: input = tensor([0., 1., 2., 3., 4., 5., 6., 7.], device='cuda:0'), output = tensor([28.], device='cuda:0')
+Rank 2 [after reduce-scatter]: input = tensor([2., 3., 4., 5., 6., 7., 8., 9.], device='cuda:2'), output = tensor([44.], device='cuda:2')
+Rank 5 [before all-gather]: input = tensor([68.], device='cuda:5'), output = tensor([ 0., 36., 44., 52.,  0.,  0.,  0.,  0.], device='cuda:5')
+Rank 2 [before all-gather]: input = tensor([44.], device='cuda:2'), output = tensor([ 0., 36., 44., 52.,  0.,  0.,  0.,  0.], device='cuda:2')
+Rank 4 [before all-gather]: input = tensor([60.], device='cuda:4'), output = tensor([ 0., 36., 44., 52.,  0.,  0.,  0.,  0.], device='cuda:4')
+Rank 3 [before all-gather]: input = tensor([52.], device='cuda:3'), output = tensor([ 0., 36., 44., 52.,  0.,  0.,  0.,  0.], device='cuda:3')
+Rank 1 [before all-gather]: input = tensor([36.], device='cuda:1'), output = tensor([ 0., 36., 44., 52.,  0.,  0.,  0.,  0.], device='cuda:1')
+Rank 7 [before all-gather]: input = tensor([84.], device='cuda:7'), output = tensor([ 0., 36., 44., 52.,  0.,  0.,  0.,  0.], device='cuda:7')
+Rank 0 [before all-gather]: input = tensor([28.], device='cuda:0'), output = tensor([ 0., 36., 44., 52.,  0.,  0.,  0.,  0.], device='cuda:0')
+Rank 6 [before all-gather]: input = tensor([76.], device='cuda:6'), output = tensor([ 0., 36., 44., 52.,  0.,  0.,  0.,  0.], device='cuda:6')
+Rank 3 [after all-gather]: input = tensor([52.], device='cuda:3'), output = tensor([28., 36., 44., 52., 60., 68., 76., 84.], device='cuda:3')
+Rank 7 [after all-gather]: input = tensor([84.], device='cuda:7'), output = tensor([28., 36., 44., 52., 60., 68., 76., 84.], device='cuda:7')
+Rank 4 [after all-gather]: input = tensor([60.], device='cuda:4'), output = tensor([28., 36., 44., 52., 60., 68., 76., 84.], device='cuda:4')
+Rank 2 [after all-gather]: input = tensor([44.], device='cuda:2'), output = tensor([28., 36., 44., 52., 60., 68., 76., 84.], device='cuda:2')
+Rank 1 [after all-gather]: input = tensor([36.], device='cuda:1'), output = tensor([28., 36., 44., 52., 60., 68., 76., 84.], device='cuda:1')
+Rank 0 [after all-gather]: input = tensor([28.], device='cuda:0'), output = tensor([28., 36., 44., 52., 60., 68., 76., 84.], device='cuda:0')
+Rank 5 [after all-gather]: input = tensor([68.], device='cuda:5'), output = tensor([28., 36., 44., 52., 60., 68., 76., 84.], device='cuda:5')
+Rank 6 [after all-gather]: input = tensor([76.], device='cuda:6'), output = tensor([28., 36., 44., 52., 60., 68., 76., 84.], device='cuda:6')
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[all_reduce] Rank 6: all_reduce(world_size=8, num_elements=104857600) took 6.28ms
+[all_reduce] Rank 4: all_reduce(world_size=8, num_elements=104857600) took 6.27ms
+[all_reduce] Rank 5: all_reduce(world_size=8, num_elements=104857600) took 6.27ms
+[all_reduce] Rank 3: all_reduce(world_size=8, num_elements=104857600) took 6.28ms
+[all_reduce] Rank 1: all_reduce(world_size=8, num_elements=104857600) took 6.28ms
+[all_reduce] Rank 7: all_reduce(world_size=8, num_elements=104857600) took 6.28ms
+[all_reduce] Rank 2: all_reduce(world_size=8, num_elements=104857600) took 6.28ms
+[all_reduce] Rank 0: all_reduce(world_size=8, num_elements=104857600) took 6.27ms
+[all_reduce] Rank 2: all_reduce measured bandwidth = 109 GB/s
+[all_reduce] Rank 6: all_reduce measured bandwidth = 109 GB/s
+[all_reduce] Rank 1: all_reduce measured bandwidth = 109 GB/s
+[all_reduce] Rank 5: all_reduce measured bandwidth = 109 GB/s
+[all_reduce] Rank 3: all_reduce measured bandwidth = 109 GB/s
+[all_reduce] Rank 7: all_reduce measured bandwidth = 109 GB/s
+[all_reduce] Rank 4: all_reduce measured bandwidth = 109 GB/s
+[all_reduce] Rank 0: all_reduce measured bandwidth = 109 GB/s
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/distributed/distributed_c10d.py:4807: UserWarning: No device id is provided via `init_process_group` or `barrier `. Using the current device set by the user. 
+  warnings.warn(  # warn only once
+[reduce_scatter] Rank 6: reduce_scatter(world_size=8, num_elements=104857600) took 24.38ms
+[reduce_scatter] Rank 7: reduce_scatter(world_size=8, num_elements=104857600) took 24.38ms
+[reduce_scatter] Rank 0: reduce_scatter(world_size=8, num_elements=104857600) took 24.38ms
+[reduce_scatter] Rank 1: reduce_scatter(world_size=8, num_elements=104857600) took 24.38ms
+[reduce_scatter] Rank 3: reduce_scatter(world_size=8, num_elements=104857600) took 24.38ms
+[reduce_scatter] Rank 4: reduce_scatter(world_size=8, num_elements=104857600) took 24.38ms
+[reduce_scatter] Rank 2: reduce_scatter(world_size=8, num_elements=104857600) took 24.38ms
+[reduce_scatter] Rank 5: reduce_scatter(world_size=8, num_elements=104857600) took 24.38ms
+[reduce_scatter] Rank 2: reduce_scatter measured bandwidth = 112 GB/s
+[reduce_scatter] Rank 0: reduce_scatter measured bandwidth = 112 GB/s
+[reduce_scatter] Rank 7: reduce_scatter measured bandwidth = 112 GB/s
+[reduce_scatter] Rank 4: reduce_scatter measured bandwidth = 112 GB/s
+[reduce_scatter] Rank 6: reduce_scatter measured bandwidth = 112 GB/s
+[reduce_scatter] Rank 3: reduce_scatter measured bandwidth = 112 GB/s
+[reduce_scatter] Rank 1: reduce_scatter measured bandwidth = 112 GB/s
+[reduce_scatter] Rank 5: reduce_scatter measured bandwidth = 112 GB/s
+[data_parallelism] Rank 2: step = 0, loss = 0.013095762580633163, params = ['1024x1024[-0.0279...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]']
+[data_parallelism] Rank 6: step = 0, loss = 0.011941920965909958, params = ['1024x1024[-0.0279...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]']
+[data_parallelism] Rank 4: step = 0, loss = 0.012772763147950172, params = ['1024x1024[-0.0279...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]']
+[data_parallelism] Rank 7: step = 0, loss = 0.013859926722943783, params = ['1024x1024[-0.0279...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]']
+[data_parallelism] Rank 0: step = 0, loss = 0.013394156470894814, params = ['1024x1024[-0.0279...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]']
+[data_parallelism] Rank 1: step = 0, loss = 0.01294705644249916, params = ['1024x1024[-0.0279...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]']
+[data_parallelism] Rank 3: step = 0, loss = 0.013485713861882687, params = ['1024x1024[-0.0279...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]']
+[data_parallelism] Rank 5: step = 0, loss = 0.013135314919054508, params = ['1024x1024[-0.0279...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]', '1024x1024[-0.0299...]']
+[tensor_parallelism] Rank 7: forward pass produced activations 128x1024[38.1838...]
+[tensor_parallelism] Rank 6: forward pass produced activations 128x1024[38.1838...]
+[tensor_parallelism] Rank 5: forward pass produced activations 128x1024[38.1838...]
+[tensor_parallelism] Rank 4: forward pass produced activations 128x1024[38.1838...]
+[tensor_parallelism] Rank 1: forward pass produced activations 128x1024[38.1838...]
+[tensor_parallelism] Rank 2: forward pass produced activations 128x1024[38.1838...]
+[tensor_parallelism] Rank 0: forward pass produced activations 128x1024[38.1838...]
+[tensor_parallelism] Rank 3: forward pass produced activations 128x1024[38.1838...]
+W0219 05:32:15.449513 101168 .venv/lib/python3.9/site-packages/torch/multiprocessing/spawn.py:169] Terminating process 104592 via signal SIGTERM
+W0219 05:32:15.451734 101168 .venv/lib/python3.9/site-packages/torch/multiprocessing/spawn.py:169] Terminating process 104594 via signal SIGTERM
+W0219 05:32:15.452314 101168 .venv/lib/python3.9/site-packages/torch/multiprocessing/spawn.py:169] Terminating process 104595 via signal SIGTERM
+W0219 05:32:15.452767 101168 .venv/lib/python3.9/site-packages/torch/multiprocessing/spawn.py:169] Terminating process 104596 via signal SIGTERM
+W0219 05:32:15.453163 101168 .venv/lib/python3.9/site-packages/torch/multiprocessing/spawn.py:169] Terminating process 104597 via signal SIGTERM
+W0219 05:32:15.453497 101168 .venv/lib/python3.9/site-packages/torch/multiprocessing/spawn.py:169] Terminating process 104598 via signal SIGTERM
+W0219 05:32:15.453954 101168 .venv/lib/python3.9/site-packages/torch/multiprocessing/spawn.py:169] Terminating process 104599 via signal SIGTERM
+Traceback (most recent call last):
+  File "/home/molybog/github/stanford-cs336-spring2025-lectures/lecture_08.py", line 425, in <module>
+    main()
+  File "/home/molybog/github/stanford-cs336-spring2025-lectures/lecture_08.py", line 44, in main
+    pipeline_parallelism()     # Cut up along the depth dimension
+  File "/home/molybog/github/stanford-cs336-spring2025-lectures/lecture_08.py", line 357, in pipeline_parallelism
+    spawn(pipeline_parallelism_main, world_size=world_size, data=data, num_layers=4, num_micro_batches=4)
+  File "/home/molybog/github/stanford-cs336-spring2025-lectures/lecture_08_utils.py", line 35, in spawn
+    mp.spawn(func, args=args, nprocs=world_size, join=True)
+  File "/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/multiprocessing/spawn.py", line 340, in spawn
+    return start_processes(fn, args, nprocs, join, daemon, start_method="spawn")
+  File "/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/multiprocessing/spawn.py", line 296, in start_processes
+    while not context.join():
+  File "/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/multiprocessing/spawn.py", line 215, in join
+    raise ProcessRaisedException(msg, error_index, failed_process.pid)
+torch.multiprocessing.spawn.ProcessRaisedException: 
+
+-- Process 1 terminated with the following error:
+Traceback (most recent call last):
+  File "/home/molybog/github/stanford-cs336-spring2025-lectures/.venv/lib64/python3.9/site-packages/torch/multiprocessing/spawn.py", line 90, in _wrap
+    fn(i, *args)
+  File "/home/molybog/github/stanford-cs336-spring2025-lectures/lecture_08.py", line 369, in pipeline_parallelism_main
+    local_num_layers = int_divide(num_layers, world_size)  # @inspect local_num_layers
+  File "/home/molybog/github/stanford-cs336-spring2025-lectures/lecture_08_utils.py", line 40, in int_divide
+    assert a % b == 0
+AssertionError
+

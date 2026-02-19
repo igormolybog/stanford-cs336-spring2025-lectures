@@ -120,7 +120,8 @@ def torch_distributed():
     text("- Also supports higher-level algorithms (e.g., `FullyShardedDataParallel`) [not used in this course]")
 
     text("Let's walk through some examples.")
-    spawn(collective_operations_main, world_size=4)
+    world_size = torch.cuda.device_count() if torch.cuda.is_available() else 4
+    spawn(collective_operations_main, world_size=world_size)
 
 
 def collective_operations_main(rank: int, world_size: int):
@@ -164,11 +165,12 @@ def collective_operations_main(rank: int, world_size: int):
 def benchmarking():
     text("Let's see how fast communication happens (restrict to one node).")
 
+    world_size = torch.cuda.device_count() if torch.cuda.is_available() else 4
     # All-reduce
-    spawn(all_reduce, world_size=4, num_elements=100 * 1024**2)
+    spawn(all_reduce, world_size=world_size, num_elements=100 * 1024**2)
 
     # Reduce-scatter
-    spawn(reduce_scatter, world_size=4, num_elements=100 * 1024**2)
+    spawn(reduce_scatter, world_size=world_size, num_elements=100 * 1024**2)
 
     # References
     link(title="How to reason about operations", url="https://github.com/NVIDIA/nccl-tests/blob/master/doc/PERFORMANCE.md#allreduce")
@@ -249,7 +251,8 @@ def data_parallelism():
     text("Sharding strategy: each rank gets a slice of the data")
 
     data = generate_sample_data()
-    spawn(data_parallelism_main, world_size=4, data=data, num_layers=4, num_steps=1)
+    world_size = torch.cuda.device_count() if torch.cuda.is_available() else 4
+    spawn(data_parallelism_main, world_size=world_size, data=data, num_layers=4, num_steps=1)
 
     text("Notes:")
     text("- Losses are different across ranks (computed on local data)")
@@ -307,7 +310,8 @@ def tensor_parallelism():
     text("Sharding strategy: each rank gets part of each layer, transfer all data/activations")
 
     data = generate_sample_data()
-    spawn(tensor_parallelism_main, world_size=4, data=data, num_layers=4)
+    world_size = torch.cuda.device_count() if torch.cuda.is_available() else 4
+    spawn(tensor_parallelism_main, world_size=world_size, data=data, num_layers=4)
 
 
 def tensor_parallelism_main(rank: int, world_size: int, data: torch.Tensor, num_layers: int):
@@ -349,7 +353,10 @@ def pipeline_parallelism():
     text("Sharding strategy: each rank gets subset of layers, transfer all data/activations")
 
     data = generate_sample_data()
-    spawn(pipeline_parallelism_main, world_size=2, data=data, num_layers=4, num_micro_batches=4)
+    world_size = torch.cuda.device_count() if torch.cuda.is_available() else 4
+    # Ensure num_layers is a multiple of world_size for pipeline parallelism
+    num_layers = world_size * 2
+    spawn(pipeline_parallelism_main, world_size=world_size, data=data, num_layers=num_layers, num_micro_batches=4)
 
 
 def pipeline_parallelism_main(rank: int, world_size: int, data: torch.Tensor, num_layers: int, num_micro_batches: int):
@@ -406,7 +413,10 @@ def setup(rank: int, world_size: int):
     os.environ["MASTER_PORT"] = "15623"
 
     if torch.cuda.is_available():
-        dist.init_process_group("nccl", rank=rank, world_size=world_size)
+        torch.cuda.set_device(rank)
+        # Pass device_id to silience warnings in newer PyTorch versions
+        device_id = torch.device(f"cuda:{rank}")
+        dist.init_process_group("nccl", rank=rank, world_size=world_size, device_id=device_id)
     else:
         dist.init_process_group("gloo", rank=rank, world_size=world_size)
 
